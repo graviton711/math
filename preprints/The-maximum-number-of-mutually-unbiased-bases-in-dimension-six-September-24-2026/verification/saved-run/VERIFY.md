@@ -1,8 +1,9 @@
 # MUB dimension-six verification materials
 
 This directory contains the numerical source code, the saved numerical data,
-and the command/result facts needed to check the coverage of the saved run.
-It contains no compiled programs, archive inventories, hash checks, raw process
+the command/result facts needed to check the coverage of the saved run, and a
+byte-level check of the distributed source files.
+It contains no compiled programs, historical archive inventory, raw process
 logs, machine/session records, supervision code, or review narratives.
 The `.bin` files under `execution/data/` are numerical records, not executable
 programs.
@@ -29,6 +30,23 @@ PID, host, absolute-path, resource, and provenance fields are not required.
 This is a numerical consistency check, not an authentication of the historical
 archive, a proof of the C++ implementation, or a verification of compiler and
 hardware behavior. Those are separate questions.
+
+## Check the distributed source manifest
+
+`../code/extraction.json` records the byte lengths and SHA-256 digests of the
+seven mathematical sources. From this directory, run
+
+```sh
+python3 execution/check_source_manifest.py
+```
+
+The checker reads `../code/extraction.json` and `compiled-build/source/`. It
+requires the source directory to contain exactly the seven named sources and
+`abi-fp-probe.cpp`, and it compares each named source with the recorded length
+and digest. A checkout that converts the recorded LF bytes to CRLF is accepted
+and listed under `crlf_normalized`. This is a byte-identity check of the
+distribution, not a compilation, an arithmetic check, or an authentication of
+the files used in the recorded run.
 
 ## Build the numerical programs
 
